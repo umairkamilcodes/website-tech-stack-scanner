@@ -1,9 +1,9 @@
 {
-  "name": "ladder-4-tech-stack",
+  "name": "website-tech-stack-scanner",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Native tech-stack detection for Ladder 4 (AI Receptionist) lead enrichment. Ladder-4-tuned fingerprint dictionary; no third-party detection-as-a-service.",
+  "description": "Dictionary-driven website tech-stack scanner. Native HTML fetch + cheerio + optional Playwright. No third-party detection-as-a-service.",
   "scripts": {
     "scan": "node crawl-tech-stack.js",
     "postinstall": "playwright install chromium"

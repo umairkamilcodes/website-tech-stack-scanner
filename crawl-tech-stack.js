@@ -3,10 +3,10 @@
 //
 // Usage:
 //   node crawl-tech-stack.js <url1> [url2 ...] [--options]
-//   node crawl-tech-stack.js --fixtures examples/ladder-4-fixtures.json
+//   node crawl-tech-stack.js --fixtures examples/fixtures.json
 //
 // Options:
-//   --dictionary <path>     Path to dictionary JSON  (default: dictionaries/ladder-4.json)
+//   --dictionary <path>     Path to dictionary JSON  (default: dictionaries/default.json)
 //   --fixtures <path>       Read URLs from a JSON file with { "urls": [...] }
 //   --headless              Force Playwright on every URL (skip fast-path fetch)
 //   --no-headless           Disable Playwright escalation entirely
@@ -25,7 +25,6 @@ import {
   runExtractors,
   collectRawScripts,
   fetchGtmContainer,
-  applyOutreachRules,
 } from './engine.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -41,7 +40,7 @@ const SPA_INDICATORS = [
 function parseArgs(argv) {
   const opts = {
     urls: [],
-    dictionary: 'dictionaries/ladder-4.json',
+    dictionary: 'dictionaries/default.json',
     fixtures: null,
     forceHeadless: false,
     noHeadless: false,
@@ -169,8 +168,6 @@ async function analyze(url, dictionary, opts) {
     primaryPayment: byCategory.paymentGateway?.[0]?.name || null,
   };
 
-  const outreachHooks = applyOutreachRules(dictionary, byCategory, embeddedJsonMetadata);
-
   return {
     url,
     fetchedAt: new Date().toISOString(),
@@ -189,7 +186,6 @@ async function analyze(url, dictionary, opts) {
       inlineCount: rawScripts.inlineScriptPreviews.length,
       inlinePreviews: rawScripts.inlineScriptPreviews.slice(0, 20),
     },
-    outreachHooks,
     spaFallbackError: res.spaFallbackError,
   };
 }
@@ -235,8 +231,7 @@ async function main() {
     if (!opts.quiet) {
       const cats = Object.keys(result.techStackByCategory || {}).length;
       const ext = result.rawScripts?.externalCount ?? 0;
-      const hooks = result.outreachHooks?.length ?? 0;
-      process.stderr.write(`  ${result.renderedBy || 'error'} · ${result.elapsedMs ?? '-'}ms · ${cats} categories · ${ext} external scripts · ${hooks} hooks\n`);
+      process.stderr.write(`  ${result.renderedBy || 'error'} · ${result.elapsedMs ?? '-'}ms · ${cats} categories · ${ext} external scripts\n`);
     }
   }
   console.log(JSON.stringify(results, null, 2));

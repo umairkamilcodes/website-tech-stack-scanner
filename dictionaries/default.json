@@ -1,6 +1,6 @@
 {
-  "name": "ladder-4",
-  "description": "Ladder 4 (AI Receptionist) tuned dictionary. SMB local-service ICPs: med spas, pet groomers, salons, home services. Detection is intentionally narrow to outreach-relevant categories.",
+  "name": "default",
+  "description": "Starter dictionary for SMB local-services sites: booking platforms, payments, call tracking, marketing pixels, tag managers. Intentionally narrow — copy and extend per use case.",
   "fingerprints": [
     { "category": "bookingPlatform", "name": "Boulevard", "patterns": ["blvd::currentBusiness", "js\\.joinblvd\\.com", "boulevard\\.io"] },
     { "category": "bookingPlatform", "name": "MoeGo", "patterns": ["booking\\.moego\\.pet", "cdn\\.moego\\.pet", "moego\\.pet/"] },
@@ -106,33 +106,6 @@
       "parseAs": "json-array",
       "filterByAtType": ["LocalBusiness", "HealthAndBeautyBusiness", "BeautySalon", "MedicalSpa", "Dentist", "PetStore"],
       "keepFields": ["@type", "name", "telephone", "email", "address", "priceRange", "openingHours", "url", "sameAs"]
-    }
-  ],
-  "outreachHookRules": [
-    {
-      "id": "call-tracking-present",
-      "when": { "categoryHasAny": "callTracking" },
-      "say": "Operator runs {callTracking.0.name} → they already measure phone-call loss; AI Receptionist closes the loop."
-    },
-    {
-      "id": "fb-pixel-misconfigured",
-      "when": { "categoryHasName": "marketingPixel:Facebook Pixel", "configFlag": "configured", "configFlagValue": false },
-      "say": "Facebook Pixel script loaded but PIXEL_ID not configured — operator is paying for Meta ads with broken attribution."
-    },
-    {
-      "id": "booking-without-ga4",
-      "when": { "categoryHasAny": "bookingPlatform", "categoryDoesNotHaveName": "analytics:Google Analytics 4" },
-      "say": "Has a booking platform but no GA4 — booking-funnel conversion is invisible."
-    },
-    {
-      "id": "boulevard-tracking-null",
-      "when": { "embeddedJsonField": "boulevard_currentBusiness.facebook_pixel_id", "fieldEquals": null },
-      "say": "Boulevard installed with facebook_pixel_id null — paid acquisition tracking is structurally absent."
-    },
-    {
-      "id": "deprecated-universal-analytics",
-      "when": { "categoryHasName": "analytics:Google Analytics (Universal — deprecated)" },
-      "say": "Site still runs Universal Analytics (decommissioned July 2023). Tracking has been silently broken for 2+ years."
     }
   ]
 }

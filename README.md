@@ -1,4 +1,4 @@
-# crawl-tech-stack
+# website-tech-stack-scanner
 
 Generic, dictionary-driven tech-stack detection. Native HTML fetch + cheerio + optional Playwright for SPA sites. No third-party detection-as-a-service.
 
@@ -7,7 +7,7 @@ Designed to be **handed to clients and reused across use cases** — all domain 
 ## Install
 
 ```bash
-cd /Users/umairkamil/Documents/Knowledge-Work/tools/ladder-4-tech-stack
+cd website-tech-stack-scanner
 npm install
 # postinstall installs Chromium for Playwright (~300MB, one-time)
 ```
@@ -19,7 +19,7 @@ npm install
 node crawl-tech-stack.js https://example.com
 
 # Multiple URLs from a fixtures file
-node crawl-tech-stack.js --fixtures examples/ladder-4-fixtures.json
+node crawl-tech-stack.js --fixtures examples/fixtures.json
 
 # Custom dictionary
 node crawl-tech-stack.js --dictionary my-dictionary.json https://example.com
@@ -31,7 +31,7 @@ node crawl-tech-stack.js --gtm https://example.com
 node crawl-tech-stack.js --headless --wait-selector "[id^='blvd-book-now']" https://pink-aesthetics.com/
 
 # Skip Playwright entirely (for fast batch scans)
-node crawl-tech-stack.js --no-headless --fixtures examples/ladder-4-fixtures.json
+node crawl-tech-stack.js --no-headless --fixtures examples/fixtures.json
 ```
 
 ## File layout
@@ -40,23 +40,22 @@ node crawl-tech-stack.js --no-headless --fixtures examples/ladder-4-fixtures.jso
 crawl-tech-stack.js       CLI + analyze flow
 engine.js                 Generic engine: fingerprints, extractors, raw-scripts, GTM, hooks
 dictionaries/
-  ladder-4.json           One dictionary per use case
+  default.json            One dictionary per use case
 examples/
-  ladder-4-fixtures.json  URL lists for batch runs
+  fixtures.json           URL lists for batch runs
 output/                   Per-URL result JSON
 ```
 
 ## Dictionary format
 
-Each dictionary has 4 sections:
+Each dictionary has 3 sections:
 
 ```json
 {
   "name": "your-use-case",
   "description": "...",
   "fingerprints": [...],
-  "extractors": [...],
-  "outreachHookRules": [...]
+  "extractors": [...]
 }
 ```
 
@@ -98,27 +97,6 @@ Pull embedded JSON metadata blocks from inline scripts:
 - `json-summary` — parse object, return only top-level keys + listed `summaryKeys`
 - `json-array` — parse all matches, optionally filter by `@type`, project to `keepFields`
 
-### `outreachHookRules[]`
-
-Config-driven business logic, evaluated against detection output:
-
-```json
-{
-  "id": "call-tracking-present",
-  "when": { "categoryHasAny": "callTracking" },
-  "say": "Operator runs {callTracking.0.name} → they already measure phone-call loss; AI Receptionist closes the loop."
-}
-```
-
-`when` clauses (all must match):
-- `categoryHasAny: "<category>"` — at least one entry exists in that category
-- `categoryHasName: "<category>:<name>"` — specific entry exists
-- `categoryDoesNotHaveName: "<category>:<name>"` — specific entry is absent
-- `configFlag`, `configFlagValue` — assert a config flag value on the matched entry
-- `embeddedJsonField: "extractor.dot.path"`, `fieldEquals: <value>` — assert a deep field value
-
-The `say` template interpolates `{category.0.name}` style paths from the detection output.
-
 ## Output shape
 
 ```json
@@ -129,7 +107,7 @@ The `say` template interpolates `{category.0.name}` style paths from the detecti
   "httpStatus": 200,
   "elapsedMs": 8400,
   "htmlLength": 184221,
-  "dictionary": "ladder-4",
+  "dictionary": "default",
   "verticalSaas": { "primaryBooking": "Boulevard", "primaryPayment": "Stripe" },
   "techStackByCategory": {
     "bookingPlatform": [{ "name": "Boulevard" }],
@@ -148,10 +126,7 @@ The `say` template interpolates `{category.0.name}` style paths from the detecti
     "external": ["https://...", ...],
     "inlineCount": 18,
     "inlinePreviews": [{ "length": 1284, "preview": "..." }]
-  },
-  "outreachHooks": [
-    { "id": "fb-pixel-misconfigured", "message": "Facebook Pixel script loaded but PIXEL_ID not configured ..." }
-  ]
+  }
 }
 ```
 
@@ -165,11 +140,10 @@ This means even if your dictionary has no rule for a script, you'll see it in `r
 
 ## Authoring a new dictionary
 
-1. Copy `dictionaries/ladder-4.json` to `dictionaries/my-use-case.json`.
+1. Copy `dictionaries/default.json` to `dictionaries/my-use-case.json`.
 2. Run the engine against a few of your target URLs **without rules** — read the `rawScripts.external` output.
 3. Pick the script URLs that matter for your use case, write `patterns` rules.
 4. For scripts that have an ID worth extracting (pixel ID, container ID), add `extractRegex`.
-5. Write `outreachHookRules` that interpret the detection output into client-facing language.
 
 ## SPA handling
 
