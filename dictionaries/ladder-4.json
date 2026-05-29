@@ -1,0 +1,138 @@
+{
+  "name": "ladder-4",
+  "description": "Ladder 4 (AI Receptionist) tuned dictionary. SMB local-service ICPs: med spas, pet groomers, salons, home services. Detection is intentionally narrow to outreach-relevant categories.",
+  "fingerprints": [
+    { "category": "bookingPlatform", "name": "Boulevard", "patterns": ["blvd::currentBusiness", "js\\.joinblvd\\.com", "boulevard\\.io"] },
+    { "category": "bookingPlatform", "name": "MoeGo", "patterns": ["booking\\.moego\\.pet", "cdn\\.moego\\.pet", "moego\\.pet/"] },
+    { "category": "bookingPlatform", "name": "GlossGenius", "patterns": ["glossgenius\\.com", "cdn\\.glossgenius"] },
+    { "category": "bookingPlatform", "name": "Vagaro", "patterns": ["vagaro\\.com", "sb\\.vagaro"] },
+    { "category": "bookingPlatform", "name": "Mindbody", "patterns": ["mindbodyonline\\.com", "healcode\\.com", "mindbody\\.io"] },
+    { "category": "bookingPlatform", "name": "Square Appointments", "patterns": ["squareup\\.com/appointments", "book\\.squareup"] },
+    { "category": "bookingPlatform", "name": "Housecall Pro", "patterns": ["housecallpro\\.com", "book\\.housecallpro"] },
+    { "category": "bookingPlatform", "name": "Calendly", "patterns": ["calendly\\.com", "assets\\.calendly\\.com"] },
+    { "category": "bookingPlatform", "name": "Acuity Scheduling", "patterns": ["acuityscheduling\\.com", "squarespacescheduling\\.com"] },
+    { "category": "bookingPlatform", "name": "Bookly (WP plugin)", "patterns": ["bookly", "wp-bookly"] },
+    { "category": "bookingPlatform", "name": "Rover", "patterns": ["rover\\.com/sit/"] },
+
+    { "category": "paymentGateway", "name": "Stripe", "patterns": ["js\\.stripe\\.com", "StripeM-Inner", "stripe\\.com/v3"] },
+    { "category": "paymentGateway", "name": "Square", "patterns": ["js\\.squareup\\.com", "squarecdn\\.com"] },
+    { "category": "paymentGateway", "name": "PayPal", "patterns": ["paypal\\.com/sdk", "paypalobjects\\.com"] },
+    { "category": "paymentGateway", "name": "Cherry (financing)", "patterns": ["withcherry\\.com", "cherry\\.financing"] },
+    { "category": "paymentGateway", "name": "CareCredit", "patterns": ["carecredit\\.com"] },
+    { "category": "paymentGateway", "name": "Affirm", "patterns": ["affirm\\.com/js", "cdn1\\.affirm\\.com"] },
+
+    { "category": "callTracking", "name": "CallRail", "patterns": ["cdn\\.callrail\\.com", "callrail\\.js", "trk_call_id"], "extractRegex": "callrail\\.com/companies/(\\d+)", "extractField": "companyId" },
+    { "category": "callTracking", "name": "CallTrackingMetrics", "patterns": ["calltrackingmetrics\\.com"] },
+    { "category": "callTracking", "name": "WhatConverts", "patterns": ["whatconverts\\.com"] },
+
+    { "category": "marketingPixel", "name": "Facebook Pixel", "patterns": ["connect\\.facebook\\.net/[^\"]*fbevents\\.js", "fbq\\("], "extractRegex": "fbq\\(\\s*['\"]init['\"]\\s*,\\s*['\"](\\d{10,20})['\"]", "extractField": "pixelId", "configFlagIfMissingExtract": "configured" },
+    { "category": "marketingPixel", "name": "TikTok Pixel", "patterns": ["analytics\\.tiktok\\.com/i18n/pixel", "ttq\\.load"], "extractRegex": "ttq\\.load\\(['\"]([A-Z0-9]+)['\"]", "extractField": "pixelId", "configFlagIfMissingExtract": "configured" },
+    { "category": "marketingPixel", "name": "LinkedIn Insight", "patterns": ["snap\\.licdn\\.com/li\\.lms-analytics", "_linkedin_partner_id"], "extractRegex": "_linkedin_partner_id\\s*=\\s*['\"]?(\\d+)", "extractField": "partnerId", "configFlagIfMissingExtract": "configured" },
+    { "category": "marketingPixel", "name": "Pinterest Tag", "patterns": ["pintrk\\(", "ct\\.pinterest\\.com/v3"], "extractRegex": "pintrk\\(\\s*['\"]load['\"]\\s*,\\s*['\"](\\d+)['\"]", "extractField": "tagId" },
+    { "category": "marketingPixel", "name": "Snap Pixel", "patterns": ["sc-static\\.net/scevent", "snaptr\\("], "extractRegex": "snaptr\\(\\s*['\"]init['\"]\\s*,\\s*['\"]([\\w-]+)['\"]", "extractField": "pixelId" },
+    { "category": "marketingPixel", "name": "Google Ads Conversion", "patterns": ["gtag\\(['\"]config['\"]\\s*,\\s*['\"]AW-\\d+", "AW-\\d{6,12}", "googleadservices\\.com/pagead/conversion"], "extractRegex": "AW-(\\d{6,12})", "extractField": "conversionId", "extractPrefix": "AW-" },
+
+    { "category": "emailMarketing", "name": "Klaviyo", "patterns": ["static\\.klaviyo\\.com", "klaviyo\\.js", "_learnq"] },
+    { "category": "emailMarketing", "name": "Mailchimp", "patterns": ["chimpstatic\\.com", "list-manage\\.com", "mailchimp\\.com/mc\\.js"] },
+    { "category": "emailMarketing", "name": "ConvertKit / Kit", "patterns": ["convertkit\\.com", "ck\\.page", "f\\.convertkit\\.com"] },
+    { "category": "emailMarketing", "name": "ActiveCampaign", "patterns": ["activehosted\\.com", "trackcmp\\.net"] },
+    { "category": "emailMarketing", "name": "HubSpot", "patterns": ["js\\.hs-analytics\\.net", "js\\.hsforms\\.net", "hs-scripts\\.com"] },
+    { "category": "emailMarketing", "name": "Beehiiv", "patterns": ["beehiiv\\.com/embed", "beehiiv\\.net"] },
+    { "category": "emailMarketing", "name": "Bento", "patterns": ["bentonow\\.com", "fast\\.bentocdn\\.com"] },
+    { "category": "emailMarketing", "name": "ConstantContact", "patterns": ["ctctcdn\\.com/ctctsl"] },
+    { "category": "emailMarketing", "name": "Omnisend", "patterns": ["omnisend\\.com", "omnisrc\\.com"] },
+
+    { "category": "analytics", "name": "Google Tag Manager", "patterns": ["googletagmanager\\.com/gtm\\.js", "GTM-[A-Z0-9]+"], "extractRegex": "GTM-([A-Z0-9]+)", "extractField": "containerId", "extractPrefix": "GTM-" },
+    { "category": "analytics", "name": "Google Analytics 4", "patterns": ["gtag\\(['\"]config['\"]\\s*,\\s*['\"]G-[A-Z0-9]+", "G-[A-Z0-9]{8,12}"], "extractRegex": "G-([A-Z0-9]{8,12})", "extractField": "measurementId", "extractPrefix": "G-" },
+    { "category": "analytics", "name": "Google Analytics (Universal — deprecated)", "patterns": ["UA-\\d{4,10}-\\d+"], "extractRegex": "(UA-\\d{4,10}-\\d+)", "extractField": "propertyId" },
+    { "category": "analytics", "name": "Hotjar", "patterns": ["static\\.hotjar\\.com", "hj\\.q"] },
+    { "category": "analytics", "name": "Microsoft Clarity", "patterns": ["clarity\\.ms/tag", "c\\.clarity\\.ms"] },
+    { "category": "analytics", "name": "PostHog", "patterns": ["posthog\\.com/static/array\\.js", "posthog\\.init"] },
+    { "category": "analytics", "name": "Plausible", "patterns": ["plausible\\.io/js"] },
+    { "category": "analytics", "name": "Fathom", "patterns": ["cdn\\.usefathom\\.com"] },
+
+    { "category": "formStack", "name": "Gravity Forms", "patterns": ["gravityforms", "gform_wrapper"] },
+    { "category": "formStack", "name": "Contact Form 7", "patterns": ["wpcf7", "contact-form-7"] },
+    { "category": "formStack", "name": "Constant Contact Forms", "patterns": ["ctctcdn\\.com", "constantcontact"] },
+    { "category": "formStack", "name": "Typeform", "patterns": ["embed\\.typeform\\.com"] },
+    { "category": "formStack", "name": "Tally", "patterns": ["tally\\.so/embed"] },
+
+    { "category": "antibot", "name": "reCAPTCHA v3", "patterns": ["google\\.com/recaptcha/api\\.js\\?render="] },
+    { "category": "antibot", "name": "reCAPTCHA v2", "patterns": ["google\\.com/recaptcha/api\\.js(?!\\?render)"] },
+    { "category": "antibot", "name": "Cloudflare Turnstile", "patterns": ["challenges\\.cloudflare\\.com/turnstile"] },
+    { "category": "antibot", "name": "hCaptcha", "patterns": ["hcaptcha\\.com/1/api\\.js"] },
+    { "category": "antibot", "name": "Cloudflare Bot Manager", "patterns": ["cdn-cgi/challenge-platform", "__cf_chl_managed_tk"] },
+
+    { "category": "chatWidget", "name": "Intercom", "patterns": ["widget\\.intercom\\.io", "intercom-namespace"] },
+    { "category": "chatWidget", "name": "HubSpot Messages", "patterns": ["js\\.hs-scripts\\.com", "js\\.hubspot\\.com"] },
+    { "category": "chatWidget", "name": "Tidio", "patterns": ["code\\.tidio\\.co"] },
+    { "category": "chatWidget", "name": "Drift", "patterns": ["js\\.driftt\\.com", "drift\\.com/embed"] },
+    { "category": "chatWidget", "name": "Crisp", "patterns": ["client\\.crisp\\.chat"] },
+    { "category": "chatWidget", "name": "Zendesk", "patterns": ["static\\.zdassets\\.com/ekr"] },
+    { "category": "chatWidget", "name": "LiveChat", "patterns": ["cdn\\.livechatinc\\.com"] },
+
+    { "category": "cms", "name": "WordPress", "patterns": ["wp-content", "wp-includes", "WordPress"] },
+    { "category": "cms", "name": "Squarespace", "patterns": ["squarespace\\.com/universal", "Squarespace"] },
+    { "category": "cms", "name": "Wix", "patterns": ["static\\.parastorage\\.com", "wixstatic\\.com"] },
+    { "category": "cms", "name": "Shopify", "patterns": ["cdn\\.shopify\\.com", "shopify\\.com/s/files"] },
+    { "category": "cms", "name": "Webflow", "patterns": ["webflow\\.io", "assets\\.website-files\\.com"] },
+    { "category": "cms", "name": "Ghost", "patterns": ["ghost-sdk", "data-ghost"] },
+
+    { "category": "security", "name": "Wordfence", "patterns": ["wordfence", "wfwaf-authcookie"] },
+    { "category": "security", "name": "Sucuri", "patterns": ["sucuri\\.net", "X-Sucuri-ID"] },
+
+    { "category": "cdn", "name": "Cloudflare", "patterns": ["cloudflare\\.com/cdn-cgi", "__cf_chl"] }
+  ],
+  "extractors": [
+    {
+      "name": "boulevard_currentBusiness",
+      "regex": "blvd::currentBusiness\\s*=\\s*(\\{[\\s\\S]*?\\});",
+      "parseAs": "json"
+    },
+    {
+      "name": "shopify_meta",
+      "regex": "var\\s+meta\\s*=\\s*(\\{[\\s\\S]*?\\});",
+      "parseAs": "json"
+    },
+    {
+      "name": "next_data",
+      "regex": "<script id=\"__NEXT_DATA__\"[^>]*>([\\s\\S]*?)</script>",
+      "parseAs": "json-summary",
+      "summaryKeys": ["buildId", "page"]
+    },
+    {
+      "name": "jsonld",
+      "regex": "<script[^>]+type=\"application/ld\\+json\"[^>]*>([\\s\\S]*?)</script>",
+      "parseAs": "json-array",
+      "filterByAtType": ["LocalBusiness", "HealthAndBeautyBusiness", "BeautySalon", "MedicalSpa", "Dentist", "PetStore"],
+      "keepFields": ["@type", "name", "telephone", "email", "address", "priceRange", "openingHours", "url", "sameAs"]
+    }
+  ],
+  "outreachHookRules": [
+    {
+      "id": "call-tracking-present",
+      "when": { "categoryHasAny": "callTracking" },
+      "say": "Operator runs {callTracking.0.name} → they already measure phone-call loss; AI Receptionist closes the loop."
+    },
+    {
+      "id": "fb-pixel-misconfigured",
+      "when": { "categoryHasName": "marketingPixel:Facebook Pixel", "configFlag": "configured", "configFlagValue": false },
+      "say": "Facebook Pixel script loaded but PIXEL_ID not configured — operator is paying for Meta ads with broken attribution."
+    },
+    {
+      "id": "booking-without-ga4",
+      "when": { "categoryHasAny": "bookingPlatform", "categoryDoesNotHaveName": "analytics:Google Analytics 4" },
+      "say": "Has a booking platform but no GA4 — booking-funnel conversion is invisible."
+    },
+    {
+      "id": "boulevard-tracking-null",
+      "when": { "embeddedJsonField": "boulevard_currentBusiness.facebook_pixel_id", "fieldEquals": null },
+      "say": "Boulevard installed with facebook_pixel_id null — paid acquisition tracking is structurally absent."
+    },
+    {
+      "id": "deprecated-universal-analytics",
+      "when": { "categoryHasName": "analytics:Google Analytics (Universal — deprecated)" },
+      "say": "Site still runs Universal Analytics (decommissioned July 2023). Tracking has been silently broken for 2+ years."
+    }
+  ]
+}
